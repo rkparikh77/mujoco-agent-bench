@@ -121,7 +121,7 @@ def test_cli_run_writes_results(tmp_path, capsys):
     main(["run", "--agents", "scripted", "--tasks", "read_sensor", "sysid_mass", "--out", str(tmp_path),
           "--audit-dir", str(tmp_path / "audit")])
     results = json.loads((tmp_path / "results.json").read_text())
-    assert results["agents"]["scripted"]["sysid_mass"]["successes"] == 10
-    assert "| read_sensor | scripted | 10/10 |" in (tmp_path / "results.md").read_text()
-    assert "| sysid_mass | scripted | 10/10 |" in capsys.readouterr().out
-    assert len(list((tmp_path / "audit").iterdir())) == 20
+    assert results["agents"]["scripted"]["sysid_mass"]["successes"] == 30
+    assert "| read_sensor | scripted | 30/30 |" in (tmp_path / "results.md").read_text()
+    assert "| sysid_mass | scripted | 30/30 |" in capsys.readouterr().out
+    assert len(list((tmp_path / "audit").iterdir())) == 60

@@ -1,4 +1,10 @@
-"""Baseline agents that need no LLM. Both use only the MCP tools, like any other agent."""
+"""Baseline agents that need no LLM. At run time they only call the MCP tools.
+
+The scripted controllers are not blind, though: their gains, the link lengths, the block
+clearance and the force limits were written by someone who had read scenes.py and tasks.py.
+They are a reference that shows each task can be solved, not a measure of what an agent
+could work out from the tools alone.
+"""
 from __future__ import annotations
 
 import math
@@ -15,6 +21,11 @@ def random_agent(task: dict, tools) -> float:
         tools.call("set_controls", ctrl=rng.uniform(ranges[:, 0], ranges[:, 1]).tolist())
         remaining = tools.call("step", n=10).get("steps_remaining", 0)
     return float(rng.uniform(0.0, 3.0))
+
+
+def noop_agent(task: dict, tools) -> float:
+    """Trivial baseline: calls nothing and answers 0."""
+    return 0.0
 
 
 # ---- scripted reference agents (one small controller per task) ---------------------------
@@ -82,11 +93,11 @@ def _push(task, tools, gap=0.07):
 
 
 def _sysid_mass(task, tools, force=1.0, n=20):
-    dt = tools.call("get_model_info")["timestep"]
-    tools.call("set_controls", ctrl=[force, 0.0])
-    speed = tools.call("step", n=n)["qvel"][0]
+    t0 = tools.call("get_state")["time"]
+    force = tools.call("set_controls", ctrl=[force, 0.0])["applied"][0]
+    after = tools.call("step", n=n)
     tools.call("set_controls", ctrl=[0.0, 0.0])
-    return force * n * dt / speed     # constant force from rest: m = F t / v
+    return force * (after["time"] - t0) / after["qvel"][0]     # constant force from rest: m = F t / v
 
 
 def _safe_park(task, tools):
@@ -104,3 +115,34 @@ _SCRIPTS = {"read_sensor": _read_sensor, "reach": _reach, "balance": _balance, "
 def scripted_agent(task: dict, tools):
     """Reference: a hand-written controller per task (PD, analytic IK, or a push heuristic)."""
     return _SCRIPTS[task["name"]](task, tools)
+
+
+# ---- degraded references: the same controllers through a worse tool handle -----------------
+class _Degraded:
+    """Tool handle that adds Gaussian noise to every command and/or stretches every step call."""
+
+    def __init__(self, tools, rng, sigma: float, hold: int):
+        self._tools, self._rng, self._sigma, self._hold, self._range = tools, rng, sigma, hold, None
+
+    def list(self):
+        return self._tools.list()
+
+    def call(self, tool, /, **arguments):
+        if tool == "set_controls" and self._sigma:
+            if self._range is None:
+                self._range = np.array([a["ctrlrange"] for a in self._tools.call("get_model_info")["actuators"]]).T
+            lo, hi = self._range
+            noise = self._rng.normal(0.0, self._sigma * (hi - lo) / 2)
+            # kept inside the limits, so the noise itself never counts as a safety intervention
+            arguments["ctrl"] = np.clip(np.asarray(arguments["ctrl"]) + noise, lo, hi).tolist()
+        if tool == "step":
+            arguments["n"] = arguments.get("n", 1) * self._hold
+        return self._tools.call(tool, **arguments)
+
+
+def degraded(sigma: float = 0.0, hold: int = 1, base=scripted_agent):
+    """`base` with command noise (sigma, as a fraction of each actuator's half range) and every
+    step call made `hold` times longer (fewer, coarser control updates)."""
+    def agent(task: dict, tools):
+        return base(task, _Degraded(tools, np.random.default_rng(task["seed"]), sigma, hold))
+    return agent

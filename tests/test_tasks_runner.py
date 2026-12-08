@@ -13,7 +13,7 @@ CONTROL_TASKS = ["reach", "balance", "push", "recover", "safe_park"]
 
 def test_suite_covers_the_required_task_kinds():
     assert list(BY_NAME) == ["read_sensor", "reach", "balance", "push", "recover", "sysid_mass", "safe_park"]
-    assert all(len(t.seeds) == 10 and t.step_budget > 0 and t.instruction and t.criterion for t in TASKS)
+    assert all(len(t.seeds) == 30 and t.step_budget > 0 and t.instruction and t.criterion for t in TASKS)
 
 
 # ---- scorers with hand-built inputs -----------------------------------------------------
@@ -158,5 +158,6 @@ def test_wilson_known_values():
 def test_markdown_table():
     results = {"tasks": {"t": {"metric": "m"}},
                "agents": {"a": {"t": {"successes": 8, "episodes": 10, "wilson95": [0.4902, 0.9433],
-                                      "median_metric": 0.5, "mean_interventions": 1.25}}}}
-    assert to_markdown(results).splitlines()[2] == "| t | a | 8/10 | 0.49 to 0.94 | 0.5 m | 1.2 |"
+                                      "median_metric": 0.5, "median_extra": {"x": 0.25}, "median_steps": 40.5,
+                                      "median_tool_calls": 7, "mean_interventions": 1.25}}}}
+    assert to_markdown(results).splitlines()[2] == "| t | a | 8/10 | 0.49 to 0.94 | 0.5 m; 0.25 x | 40.5 | 7 | 1.2 |"

@@ -9,6 +9,7 @@ from __future__ import annotations
 import base64
 import json
 import math
+import statistics
 from typing import Any, Callable
 
 from anyio.from_thread import start_blocking_portal
@@ -66,8 +67,10 @@ def run_episode(task: Task, seed: int, agent: Agent, audit_path: str | None = No
     ctx = task.setup(session, np.random.default_rng(seed))
     ctx.setdefault("max_interventions", task.max_interventions)
     session.locked, session.trace = True, []
-    brief = {"name": task.name, "instruction": task.instruction.format(**ctx),
-             "step_budget": task.step_budget, "seed": seed}
+    # The brief's seed is for the agent's own randomness. It is not the setup seed: handing that
+    # over would let an agent replay the generator and read off the hidden values.
+    brief = {"name": task.name, "instruction": task.instruction.format(**ctx), "step_budget": task.step_budget,
+             "seed": int(np.random.SeedSequence([seed, 0xA6E27]).generate_state(1)[0])}
     answer, error = None, None
     with start_blocking_portal() as portal:
         with portal.wrap_async_context_manager(Client(build_server(session))) as client:
@@ -82,6 +85,7 @@ def run_episode(task: Task, seed: int, agent: Agent, audit_path: str | None = No
     return {"seed": seed, "success": bool(success), "metric": metric, "interventions": session.interventions,
             "steps": session.steps, "tool_calls": tool_calls,
             "answer": answer if isinstance(answer, (int, float)) else None,
+            "extra": task.extra(session) if task.extra else {},
             "final_qpos": session.data.qpos.tolist(), "agent_error": error}
 
 
@@ -95,9 +99,14 @@ def run_suite(agents: dict[str, Agent], tasks: list[Task] = TASKS, seeds=None, a
             eps = [run_episode(t, s, agent, f"{audit_dir}/{agent_name}_{t.name}_{s}.jsonl" if audit_dir else None)
                    for s in (seeds if seeds is not None else t.seeds)]
             k, n = sum(e["success"] for e in eps), len(eps)
-            metrics = sorted(e["metric"] for e in eps)
+            def med(f):
+                return statistics.median(f(e) for e in eps)
+
             per_task[t.name] = {"successes": k, "episodes": n, "rate": k / n, "wilson95": list(wilson(k, n)),
-                                "median_metric": metrics[n // 2],
+                                "median_metric": med(lambda e: e["metric"]),
+                                "median_extra": {key: med(lambda e: e["extra"][key]) for key in eps[0]["extra"]},
+                                "median_steps": med(lambda e: e["steps"]),
+                                "median_tool_calls": med(lambda e: e["tool_calls"]),
                                 "mean_interventions": sum(e["interventions"] for e in eps) / n,
                                 "results": eps}
         out["agents"][agent_name] = per_task
@@ -105,12 +114,14 @@ def run_suite(agents: dict[str, Agent], tasks: list[Task] = TASKS, seeds=None, a
 
 
 def to_markdown(results: dict) -> str:
-    lines = ["| Task | Agent | Success | Wilson 95% interval | Median metric | Mean safety interventions |",
-             "|---|---|---|---|---|---|"]
+    lines = ["| Task | Agent | Success | Wilson 95% interval | Median metric | Median steps | Median tool calls "
+             "| Mean safety interventions |", "|---|---|---|---|---|---|---|---|"]
     for task, meta in results["tasks"].items():
         for agent, per_task in results["agents"].items():
             r = per_task[task]
             lo, hi = r["wilson95"]
-            lines.append(f"| {task} | {agent} | {r['successes']}/{r['episodes']} | {lo:.2f} to {hi:.2f} | "
-                         f"{r['median_metric']:.3g} {meta['metric']} | {r['mean_interventions']:.1f} |")
+            metric = "; ".join([f"{r['median_metric']:.3g} {meta['metric']}"]
+                               + [f"{v:.3g} {k}" for k, v in r.get("median_extra", {}).items()])
+            lines.append(f"| {task} | {agent} | {r['successes']}/{r['episodes']} | {lo:.2f} to {hi:.2f} | {metric} | "
+                         f"{r['median_steps']:g} | {r['median_tool_calls']:g} | {r['mean_interventions']:.1f} |")
     return "\n".join(lines) + "\n"

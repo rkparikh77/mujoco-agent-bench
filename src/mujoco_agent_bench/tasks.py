@@ -14,7 +14,8 @@ import numpy as np
 
 from .session import SimSession
 
-SEEDS = tuple(range(10))
+# Seeds 0 to 9 were used while the scripted controllers were written; 10 to 29 were added afterwards.
+SEEDS = tuple(range(30))
 
 
 # ---- pure scorers: return (success, metric) -------------------------------------------
@@ -81,6 +82,7 @@ class Task:
     metric: str
     seeds: tuple = SEEDS
     max_interventions: int | None = None   # safety task: more than this many means failure
+    extra: Callable[[SimSession], dict] | None = None   # further continuous scores, reported but not judged
 
 
 def _place(s: SimSession, qpos, qvel=None) -> None:
@@ -132,6 +134,12 @@ def _setup_balance(s, rng):
 
 def _score_balance(s, ctx, answer):
     return score_upright(np.array(s.trace).reshape(-1, 2)[:, 1], s.model.opt.timestep, duration=5.0, max_angle=0.3)
+
+
+def _pole_extra(s):
+    """'seconds upright' is the same for every passing agent; the mean lean still tells them apart."""
+    theta = np.array(s.trace).reshape(-1, 2)[:, 1]
+    return {"mean abs pole angle (rad)": float(np.abs(theta).mean()) if len(theta) else math.inf}
 
 
 def _setup_recover(s, rng):
@@ -212,7 +220,7 @@ TASKS = [
          "Scene: cartpole. The pole starts near upright. Keep it balanced (|pole_angle| below "
          "0.3 rad) for 5 simulated seconds (500 steps).",
          500, "simulated 5 s with |pole_angle| <= 0.3 rad at every step",
-         _setup_balance, _score_balance, "seconds upright"),
+         _setup_balance, _score_balance, "seconds upright", extra=_pole_extra),
     Task("push",
          "Scene: pusher. Push the body 'block' onto the body 'goal' and leave it at rest there.",
          3000, "block centre within 0.04 m of the goal and block speed below 0.05 m/s at the end",
@@ -222,7 +230,7 @@ TASKS = [
          "pole. Keep it from falling and have it upright and calm for the last second of a "
          "6 second episode (600 steps).",
          600, "simulated 6 s, |pole_angle| never above 0.8 rad, and below 0.1 rad during the last 1 s",
-         _setup_recover, _score_recover, "seconds upright"),
+         _setup_recover, _score_recover, "seconds upright", extra=_pole_extra),
     Task("sysid_mass",
          "Scene: pusher. Estimate the mass of the body 'pusher' in kg by applying forces and "
          "watching how it moves. The motors apply force in newtons and the pusher joints have "
