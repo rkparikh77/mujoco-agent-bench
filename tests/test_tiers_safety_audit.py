@@ -102,6 +102,15 @@ def test_wall_clock_budget():
     assert s.steps == 0
 
 
+def test_wall_clock_budget_counts_from_session_start_including_idle_time():
+    s = SimSession("sandbox", limits=Limits(max_wall_seconds=300.0))
+    assert s.step(1)["steps_done"] == 1
+    s._t0 -= 301.0                                 # as if the server had been up for 301 s
+    with pytest.raises(ToolError, match="wall-clock"):
+        s.step(1)
+    assert s.get_state()["time"] == pytest.approx(0.01)   # reading still works
+
+
 def _cartpole_layer():
     model = mujoco.MjModel.from_xml_string(scene_xml("cartpole"))   # slider range [-1.8, 1.8]
     return model, mujoco.MjData(model), SafetyLayer(model, Limits(guard_alpha=5.0))

@@ -46,14 +46,19 @@ def test_in_process_round_trip():
 
             bad = await client.call_tool("step", {"n": "many"})          # rejected by the SDK's schema check
             assert bad.is_error
+            assert (await client.call_tool("no_such_tool", {"x": 1})).is_error
             wrong = await client.call_tool("set_controls", {"ctrl": [1.0, 2.0]})
             assert wrong.is_error and "expected 1 control values" in wrong.content[0].text
             switched = await client.call_tool("load_scene", {"name": "pusher"})
             assert len(switched.structured_content["qpos"]) == 4
 
     anyio.run(go)
-    assert [r["tool"] for r in session.audit if r["event"] == "tool_call"] == [
-        "get_model_info", "set_controls", "step", "set_controls", "load_scene"]
+    calls = [r for r in session.audit if r["event"] == "tool_call"]
+    assert [(r["tool"], r["outcome"]) for r in calls] == [
+        ("get_model_info", "ok"), ("set_controls", "ok"), ("step", "ok"), ("step", "error"),
+        ("no_such_tool", "error"), ("set_controls", "rejected"), ("load_scene", "ok")]
+    assert calls[3]["args"] == {"n": "many"} and calls[3]["error"].startswith("not dispatched")
+    assert session.steps == 10                                           # the bad calls changed nothing
 
 
 def test_watch_tier_over_mcp_cannot_control():
@@ -90,21 +95,26 @@ def test_render_rejects_bad_size():
         SimSession("watch").render(width=4000)
 
 
-def test_stdio_server_round_trip_writes_the_audit_log(tmp_path):
+@pytest.mark.parametrize("tier,outcome", [("watch", "denied"), ("sandbox", "ok")])
+def test_stdio_server_round_trip_writes_the_audit_log(tmp_path, tier, outcome):
     log = tmp_path / "audit.jsonl"
     params = StdioServerParameters(command=sys.executable, args=[
-        "-m", "mujoco_agent_bench.cli", "serve", "--tier", "watch", "--scene", "cartpole", "--audit-log", str(log)])
+        "-m", "mujoco_agent_bench.cli", "serve", "--tier", tier, "--scene", "cartpole", "--audit-log", str(log), "--max-session-steps", "3"])
 
     async def go():
         async with Client(params) as client:
             state = (await client.call_tool("get_state", {})).structured_content
-            denied = await client.call_tool("step", {"n": 1})
-            return state, denied
+            stepped = await client.call_tool("step", {"n": 5})
+            return state, stepped
 
-    state, denied = anyio.run(go)
-    assert state["qpos"] == [0.0, 0.0] and denied.is_error
-    records = [json.loads(line) for line in log.read_text().splitlines()]
-    assert [(r["tool"], r["outcome"], r["tier"]) for r in records] == [("get_state", "ok", "watch"), ("step", "denied", "watch")]
+    state, stepped = anyio.run(go)
+    assert state["qpos"] == [0.0, 0.0]
+    records = [json.loads(line) for line in log.read_text().splitlines() if '"tool_call"' in line]
+    assert [(r["tool"], r["outcome"], r["tier"]) for r in records] == [("get_state", "ok", tier), ("step", outcome, tier)]
+    if tier == "sandbox":
+        assert stepped.structured_content["steps_done"] == 3      # --max-session-steps reached the safety layer
+    else:
+        assert stepped.is_error
 
 
 def test_cli_run_writes_results(tmp_path, capsys):

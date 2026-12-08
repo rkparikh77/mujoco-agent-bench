@@ -106,7 +106,7 @@ Chosen when the server starts; a running server cannot change its tier.
 | `sandbox` (default) | yes | yes | on | built-in scenes only |
 | `full` | yes | yes | off | built-in scenes and MJCF files |
 
-All tools are listed in every tier, so a denied call reaches the server and is written to the audit log rather than disappearing.
+All tools are listed in every tier, so a denied call reaches the server and is written to the audit log rather than disappearing. Calls the SDK answers itself (an unknown tool name, arguments of the wrong type) are logged by a small server middleware with outcome `error`.
 
 ### Safety layer (sandbox tier)
 
@@ -115,8 +115,8 @@ Each rule is a few lines in [safety.py](https://github.com/rkparikh77/mujoco-age
 | Intervention | Rule |
 |---|---|
 | `ctrl_clip` | Commands are clipped to each actuator's `ctrlrange`. The result reports requested and applied values. |
-| `step_clip` | `step(n)` is cut to the per-call limit (default 200) and to what is left of the per-session budget (default 20,000). `reset` and `load_scene` do not restore the budget. |
-| `reject` | Refused outright: wrong number of controls, NaN or infinite controls, session step budget used up, wall-clock budget (default 300 s) used up, loading a model file. |
+| `step_clip` | `step(n)` is cut to the per-call limit (default 200) and to what is left of the per-session budget (default 20,000). `reset` and `load_scene` do not restore the budget. Set it with `serve --max-session-steps`. |
+| `reject` | Refused outright: wrong number of controls, NaN or infinite controls, session step budget used up, wall-clock budget used up (default 300 s, counted from server start, idle time included; `serve --max-wall-seconds`), loading a model file. |
 | `joint_guard` | For a motor on a joint with a range: with d the distance to the bound and v the speed toward it, the command is set to zero for that step when v > 5 d (1/s) and the command pushes toward the bound. |
 | `halt` | After each physics step: if a limited joint is more than 0.02 past its range, or a body left its workspace box (the pusher scene's block must stay within 0.6 m of the centre on each axis), stepping stops and the command is zeroed. |
 
@@ -190,7 +190,7 @@ claude mcp add mujoco-bench -- mujoco-agent-bench serve --tier sandbox --audit-l
 codex mcp add mujoco-bench -- mujoco-agent-bench serve --tier sandbox --audit-log /tmp/mujoco_audit.jsonl
 ```
 
-Start with `--tier watch` if you only want the model to look. Connected this way the model can drive the scenes freely, but it is not being scored: the task suite needs the runner.
+In the `sandbox` tier the default budgets end stepping 300 seconds after the server starts or after 20,000 steps, whichever comes first, and only a restart clears that; for a long interactive session raise them with `--max-wall-seconds` and `--max-session-steps`. Start with `--tier watch` if you only want the model to look. Connected this way the model can drive the scenes freely, but it is not being scored: the task suite needs the runner.
 
 To score an LLM on the suite, wrap it as an agent function and pass it to `run_suite`. A sketch of the loop:
 
@@ -225,7 +225,6 @@ State returned by the tools is recomputed on a copy of the simulation data, so s
 - 10 seeds per task give wide intervals (see above).
 - The safety layer is a set of simple rules without formal guarantees. It does not check self-collision or contact forces.
 - The agent is told its seed (the random baseline uses it). An agent that imports this package could rebuild the hidden answers from the seed; the suite assumes agents only use the tools.
-- Calls that fail the SDK's argument type check (for example `n="many"`) are answered by the SDK before they reach the session, so they are not in the audit log.
 - The wall-clock budget makes a run depend on machine speed if an agent gets close to it (600 s per episode in the suite).
 - Rendering needs an OpenGL backend. It works on macOS here; on a headless Linux machine set `MUJOCO_GL=egl` or `osmesa`, which I have not tested. The render test skips when no backend is available.
 - One server holds one simulation and one client at a time.

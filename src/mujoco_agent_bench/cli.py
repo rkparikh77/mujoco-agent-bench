@@ -8,6 +8,7 @@ import os
 
 from .agents import random_agent, scripted_agent
 from .runner import run_suite, to_markdown
+from .safety import Limits
 from .scenes import SCENES
 from .server import build_server
 from .session import TIERS, SimSession
@@ -30,6 +31,10 @@ def main(argv=None) -> None:
     serve.add_argument("--tier", choices=TIERS, default="sandbox")
     serve.add_argument("--scene", choices=sorted(SCENES), default="reacher")
     serve.add_argument("--audit-log", default="mujoco_agent_bench_audit.jsonl", help="JSON Lines audit log path")
+    serve.add_argument("--max-session-steps", type=int, default=Limits.max_steps_per_session,
+                       help="sandbox tier: physics steps allowed before the server must be restarted")
+    serve.add_argument("--max-wall-seconds", type=float, default=Limits.max_wall_seconds,
+                       help="sandbox tier: seconds after server start during which stepping is allowed")
     run = sub.add_parser("run", help="run agents on the task suite and write results")
     run.add_argument("--agents", nargs="+", default=["random", "scripted"],
                      help="'random', 'scripted', or 'package.module:function'")
@@ -39,7 +44,8 @@ def main(argv=None) -> None:
     args = parser.parse_args(argv)
 
     if args.command == "serve":
-        build_server(SimSession(args.tier, args.scene, audit_path=args.audit_log)).run("stdio")
+        limits = Limits(max_steps_per_session=args.max_session_steps, max_wall_seconds=args.max_wall_seconds)
+        build_server(SimSession(args.tier, args.scene, limits, args.audit_log)).run("stdio")
         return
     for d in (args.out, args.audit_dir):
         if d:
