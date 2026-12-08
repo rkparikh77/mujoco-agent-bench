@@ -40,7 +40,7 @@ Reproduce (about 20 seconds on an Apple Silicon laptop):
 mujoco-agent-bench run --agents random scripted --out results
 ```
 
-The table above is [results/results.md](https://github.com/rkparikh77/mujoco-agent-bench/blob/main/results/results.md), produced by that command with Python 3.13, mujoco 4.1.0 and mcp 2.3.0; per-episode data is in [results/results.json](https://github.com/rkparikh77/mujoco-agent-bench/blob/main/results/results.json). Runs are deterministic for a fixed MuJoCo version. With mujoco 3.17.0 (Python 3.10) the success counts were identical and three `random` rows of the contact tasks had different median metrics and intervention counts.
+The table above is [results/results.md](https://github.com/rkparikh77/mujoco-agent-bench/blob/main/results/results.md), produced by that command with Python 3.13, mujoco 4.1.0 and mcp 2.3.0; per-episode data is in [results/results.json](https://github.com/rkparikh77/mujoco-agent-bench/blob/main/results/results.json). Runs are deterministic for a fixed MuJoCo version. With mujoco 3.17.0 (Python 3.10) the success counts were identical; three rows in the contact scene (`push` for both agents, `safe_park` for `random`) had slightly different median metrics or intervention counts.
 
 ## Install
 
@@ -118,7 +118,7 @@ Each rule is a few lines in [safety.py](https://github.com/rkparikh77/mujoco-age
 | `step_clip` | `step(n)` is cut to the per-call limit (default 200) and to what is left of the per-session budget (default 20,000). `reset` and `load_scene` do not restore the budget. |
 | `reject` | Refused outright: wrong number of controls, NaN or infinite controls, session step budget used up, wall-clock budget (default 300 s) used up, loading a model file. |
 | `joint_guard` | For a motor on a joint with a range: with d the distance to the bound and v the speed toward it, the command is set to zero for that step when v > 5 d (1/s) and the command pushes toward the bound. |
-| `halt` | After each physics step: if a limited joint is more than 0.02 past its range, or a body left its workspace box (the pusher scene's block must stay within 0.6 m of the centre), stepping stops and the command is zeroed. |
+| `halt` | After each physics step: if a limited joint is more than 0.02 past its range, or a body left its workspace box (the pusher scene's block must stay within 0.6 m of the centre on each axis), stepping stops and the command is zeroed. |
 
 One intervention is counted per kind and target per tool call, with a `count` of how many physics steps it applied to. That is the unit behind "Mean safety interventions" and the limit in the `safe_park` task. Every intervention is returned to the caller in the tool result and written to the audit log.
 
