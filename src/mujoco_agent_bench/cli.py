@@ -68,7 +68,8 @@ def main(argv=None) -> None:
     results = run_suite(dict(args.agents or BUILTIN), tasks, range(args.seeds) if args.seeds else None, audit_dir=args.audit_dir)
     table = to_markdown(results)
     with open(os.path.join(args.out, "results.json"), "w") as f:
-        json.dump(results, f, indent=1)
+        # infinite scores (no usable answer, empty trace) become null: Infinity is not valid JSON
+        json.dump(json.loads(json.dumps(results), parse_constant=lambda _: None), f, indent=1, allow_nan=False)
     with open(os.path.join(args.out, "results.md"), "w") as f:
         f.write(table)
     print(table)

@@ -98,22 +98,16 @@ def test_noop_baseline_fails_everything_and_degraded_with_no_change_equals_scrip
         assert run_episode(BY_NAME[name], 3, degraded()) == run_episode(BY_NAME[name], 3, scripted_agent)
 
 
-def test_degraded_baselines_are_deterministic_stay_inside_limits_and_do_worse():
+def test_degraded_baselines_are_deterministic_stay_inside_limits_and_do_worse(tmp_path):
     noisy = degraded(sigma=0.4)
     a, b = run_episode(BY_NAME["reach"], 0, noisy), run_episode(BY_NAME["reach"], 0, noisy)
     assert a == b and a["agent_error"] is None
     assert a["metric"] > run_episode(BY_NAME["reach"], 0, scripted_agent)["metric"]
-    park = run_episode(BY_NAME["safe_park"], 0, noisy)
-    assert park["interventions"] == 0 or park["metric"] > 0   # noise is clipped to the limits: never a ctrl_clip
-    s_audit = []
-
-    def spy(task, tools):
-        out = noisy(task, tools)
-        s_audit.append(tools.call("get_state")["ctrl"])
-        return out
-
-    run_episode(BY_NAME["safe_park"], 1, spy)
-    assert np.all(np.abs(s_audit[0]) <= 5.0)
+    log = tmp_path / "park.jsonl"                      # noise is kept inside the limits: never a ctrl_clip
+    run_episode(BY_NAME["safe_park"], 1, degraded(sigma=3.0), audit_path=str(log))
+    records = [json.loads(line) for line in log.read_text().splitlines()]
+    sent = np.array([r["args"]["ctrl"] for r in records if r.get("tool") == "set_controls" and r["event"] == "tool_call"])
+    assert len(sent) > 100 and np.abs(sent).max() == 5.0 and not any(r.get("kind") == "ctrl_clip" for r in records)
     slow = run_episode(BY_NAME["reach"], 0, degraded(hold=8))
     assert slow["tool_calls"] < run_episode(BY_NAME["reach"], 0, scripted_agent)["tool_calls"] / 4
     assert {"random", "noop", "scripted_noisy", "scripted_slow", "scripted"} <= set(BUILTIN)
@@ -157,3 +151,26 @@ def test_wilson_coverage_by_simulation_is_near_but_not_exactly_nominal():
         coverage.append(np.mean([intervals[k][0] <= p <= intervals[k][1] for k in draws]))
     assert 0.925 < min(coverage) < 0.95 < max(coverage) < 0.985
     assert wilson(30, 30)[0] == pytest.approx(0.8865, abs=1e-4) and wilson(0, 30)[1] == pytest.approx(0.1135, abs=1e-4)
+
+
+def test_the_hidden_push_is_not_visible_through_any_read_tool_before_it_happens():
+    seen, pushes = [], []
+    for seed in (0, 1):
+        s = SimSession("sandbox")
+        ctx = BY_NAME["recover"].setup(s, np.random.default_rng(seed))
+        pushes.append((ctx["push_step"], ctx["push_force"]))
+        s.step(50)                                       # every push starts at step 100 or later
+        seen.append((s.get_model_info(), s.get_state(), s.list_scenes()))
+    assert pushes[0] != pushes[1] and seen[0] == seen[1]
+
+
+def test_results_file_is_strict_json_and_seeds_option_limits_the_episodes(tmp_path):
+    main(["run", "--agents", "noop", "--tasks", "balance", "read_sensor", "--seeds", "2", "--out", str(tmp_path)])
+
+    def strict(token):
+        raise ValueError(token)
+
+    results = json.loads((tmp_path / "results.json").read_text(), parse_constant=strict)
+    noop = results["agents"]["noop"]
+    assert noop["balance"]["episodes"] == 2 and noop["balance"]["results"][0]["extra"] == {"mean abs pole angle (rad)": None}
+    assert noop["read_sensor"]["results"][0]["metric"] > 0

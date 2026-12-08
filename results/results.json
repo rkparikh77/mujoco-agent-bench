@@ -4555,7 +4555,7 @@
     ],
     "median_metric": 0.0,
     "median_extra": {
-     "mean abs pole angle (rad)": Infinity
+     "mean abs pole angle (rad)": null
     },
     "median_steps": 0.0,
     "median_tool_calls": 0.0,
@@ -4570,7 +4570,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4587,7 +4587,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4604,7 +4604,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4621,7 +4621,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4638,7 +4638,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4655,7 +4655,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4672,7 +4672,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4689,7 +4689,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4706,7 +4706,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4723,7 +4723,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4740,7 +4740,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4757,7 +4757,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4774,7 +4774,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4791,7 +4791,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4808,7 +4808,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4825,7 +4825,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4842,7 +4842,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4859,7 +4859,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4876,7 +4876,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4893,7 +4893,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4910,7 +4910,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4927,7 +4927,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4944,7 +4944,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4961,7 +4961,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4978,7 +4978,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -4995,7 +4995,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5012,7 +5012,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5029,7 +5029,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5046,7 +5046,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5063,7 +5063,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5609,7 +5609,7 @@
     ],
     "median_metric": 0.0,
     "median_extra": {
-     "mean abs pole angle (rad)": Infinity
+     "mean abs pole angle (rad)": null
     },
     "median_steps": 0.0,
     "median_tool_calls": 0.0,
@@ -5624,7 +5624,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5641,7 +5641,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5658,7 +5658,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5675,7 +5675,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5692,7 +5692,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5709,7 +5709,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5726,7 +5726,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5743,7 +5743,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5760,7 +5760,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5777,7 +5777,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5794,7 +5794,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5811,7 +5811,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5828,7 +5828,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5845,7 +5845,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5862,7 +5862,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5879,7 +5879,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5896,7 +5896,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5913,7 +5913,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5930,7 +5930,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5947,7 +5947,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5964,7 +5964,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5981,7 +5981,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -5998,7 +5998,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6015,7 +6015,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6032,7 +6032,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6049,7 +6049,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6066,7 +6066,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6083,7 +6083,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6100,7 +6100,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
@@ -6117,7 +6117,7 @@
       "tool_calls": 0,
       "answer": 0.0,
       "extra": {
-       "mean abs pole angle (rad)": Infinity
+       "mean abs pole angle (rad)": null
       },
       "final_qpos": [
        0.0,
