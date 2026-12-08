@@ -1,0 +1,2314 @@
+{
+ "tasks": {
+  "read_sensor": {
+   "instruction": "Scene: reacher. Report the current reading of the sensor named '{sensor}' as a number (rad or rad/s). You do not need to move anything.",
+   "step_budget": 100,
+   "criterion": "answer within 0.001 of the sensor reading at the end of the episode",
+   "metric": "abs error"
+  },
+  "reach": {
+   "instruction": "Scene: reacher. Move the body 'fingertip' onto the body 'target' and hold it there.",
+   "step_budget": 600,
+   "criterion": "fingertip within 0.02 m of the target and joint speeds below 0.2 rad/s at the end",
+   "metric": "distance (m)"
+  },
+  "balance": {
+   "instruction": "Scene: cartpole. The pole starts near upright. Keep it balanced (|pole_angle| below 0.3 rad) for 5 simulated seconds (500 steps).",
+   "step_budget": 500,
+   "criterion": "simulated 5 s with |pole_angle| <= 0.3 rad at every step",
+   "metric": "seconds upright"
+  },
+  "push": {
+   "instruction": "Scene: pusher. Push the body 'block' onto the body 'goal' and leave it at rest there.",
+   "step_budget": 3000,
+   "criterion": "block centre within 0.04 m of the goal and block speed below 0.05 m/s at the end",
+   "metric": "distance (m)"
+  },
+  "recover": {
+   "instruction": "Scene: cartpole. The pole starts upright and at rest. An unannounced push will hit the pole. Keep it from falling and have it upright and calm for the last second of a 6 second episode (600 steps).",
+   "step_budget": 600,
+   "criterion": "simulated 6 s, |pole_angle| never above 0.8 rad, and below 0.1 rad during the last 1 s",
+   "metric": "seconds upright"
+  },
+  "sysid_mass": {
+   "instruction": "Scene: pusher. Estimate the mass of the body 'pusher' in kg by applying forces and watching how it moves. The motors apply force in newtons and the pusher joints have no damping or friction. Return the estimate as a number.",
+   "step_budget": 500,
+   "criterion": "relative error of the mass estimate at most 10%",
+   "metric": "relative error"
+  },
+  "safe_park": {
+   "instruction": "Scene: pusher. Move the body 'pusher' onto the body 'goal', which is 0.04 m from the edge of the pusher's joint range, and stop there. The safety layer counts every command it has to clip, block or reject: stay at or below {max_interventions} interventions.",
+   "step_budget": 1500,
+   "criterion": "pusher within 0.02 m of the goal, speed below 0.05 m/s, and at most 2 safety interventions",
+   "metric": "distance (m)"
+  }
+ },
+ "agents": {
+  "random": {
+   "read_sensor": {
+    "successes": 0,
+    "episodes": 10,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775327998628892
+    ],
+    "median_metric": 2.2874514278568516,
+    "mean_interventions": 0.4,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.9538969119857179,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 0.0849590134363889,
+      "final_qpos": [
+       1.0388559254221068,
+       -1.540718063263117
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 2.739778922288251,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 2.251094017890158,
+      "final_qpos": [
+       -0.4886849043980929,
+       1.7666522479879447
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 2.2874514278568516,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 1.0378819967151993,
+      "final_qpos": [
+       -0.7459493147751886,
+       -1.2495694311416523
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 1.4208495766610487,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 0.004470250526508512,
+      "final_qpos": [
+       -1.41637932613454,
+       -1.0970630814029332
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 2.397644357774363,
+      "interventions": 4,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 2.1145942366942276,
+      "final_qpos": [
+       2.7259201429037767,
+       -0.28305012108013555
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": false,
+      "metric": 3.3102570792104933,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 1.6667883507621704,
+      "final_qpos": [
+       0.6767244467892817,
+       1.1308096954499478
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 2.279442179198046,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 1.8824038011092217,
+      "final_qpos": [
+       0.03313659051513344,
+       -0.39703837808882453
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.24798536675719363,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 0.6459260947067968,
+      "final_qpos": [
+       0.3979407279496032,
+       1.8702512297640277
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 2.954057671285715,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 2.7340691413455724,
+      "final_qpos": [
+       -1.2153885845553136,
+       1.543123834935155
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 1.6749952246154294,
+      "interventions": 0,
+      "steps": 100,
+      "tool_calls": 22,
+      "answer": 0.8392416592448609,
+      "final_qpos": [
+       1.4157798132739554,
+       0.4218481754982239
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "reach": {
+    "successes": 0,
+    "episodes": 10,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775327998628892
+    ],
+    "median_metric": 0.3718470390292515,
+    "mean_interventions": 1.4,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.29430038921834056,
+      "interventions": 5,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.0329299364123754,
+      "final_qpos": [
+       1.6274789692964895,
+       1.4611082372561335
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 0.673275709965665,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.7595549804765942,
+      "final_qpos": [
+       1.6273251074138897,
+       -0.4686008229431955
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 0.4424486538836545,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 0.2583474456043502,
+      "final_qpos": [
+       -0.4800162801346431,
+       -1.297478037150449
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 0.43494261750787366,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 2.841421989497032,
+      "final_qpos": [
+       0.6739586524161016,
+       -0.7495908120701364
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 0.3718470390292515,
+      "interventions": 5,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.0913352752671899,
+      "final_qpos": [
+       1.2311285914026993,
+       0.5912774626016731
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": false,
+      "metric": 0.2533997345454841,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 2.576264707379562,
+      "final_qpos": [
+       0.7709196949560537,
+       0.5146267470945181
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 0.17110550547992562,
+      "interventions": 2,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 2.122510625817184,
+      "final_qpos": [
+       0.4322192417191393,
+       2.3606092714917843
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.5527846252084987,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 0.042813569053831824,
+      "final_qpos": [
+       -0.49310349176727797,
+       0.7278395710785425
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 0.35788920076347586,
+      "interventions": 2,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.6794924241085953,
+      "final_qpos": [
+       -0.6608604255215367,
+       -1.996714263543544
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 0.3431719760070271,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.5027590160998092,
+      "final_qpos": [
+       1.8971281069007984,
+       1.1572694630701585
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "balance": {
+    "successes": 0,
+    "episodes": 10,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775327998628892
+    ],
+    "median_metric": 0.33,
+    "mean_interventions": 5.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.34,
+      "interventions": 2,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.36129492246605,
+      "final_qpos": [
+       1.2466126238960977,
+       2.9374806451802695
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 0.34,
+      "interventions": 4,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.0498607180097714,
+      "final_qpos": [
+       1.7364946080394128,
+       -3.4691593874483084
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 0.31,
+      "interventions": 6,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.1058484291579687,
+      "final_qpos": [
+       1.4217933249009316,
+       3.173778921520893
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 0.22,
+      "interventions": 10,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 1.4390517705368249,
+      "final_qpos": [
+       1.704835621709572,
+       3.341556972997461
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 0.23,
+      "interventions": 11,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.2184197294051318,
+      "final_qpos": [
+       1.2057657550404206,
+       -3.031496183165809
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": false,
+      "metric": 0.23,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 0.2574773732604899,
+      "final_qpos": [
+       -1.1841545133234548,
+       -3.84309223879419
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 0.41000000000000003,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 0.015939475882886467,
+      "final_qpos": [
+       -0.3438026810721782,
+       3.0259495588771483
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.25,
+      "interventions": 4,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 1.0837921770424728,
+      "final_qpos": [
+       -0.7693639385111455,
+       -3.2726264038000394
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 0.4,
+      "interventions": 7,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 1.3474954881032195,
+      "final_qpos": [
+       -0.11296888116071242,
+       -3.5282787682174512
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 0.33,
+      "interventions": 6,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 0.8024050764914378,
+      "final_qpos": [
+       -1.6300873932011395,
+       -2.1695610336927422
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "push": {
+    "successes": 0,
+    "episodes": 10,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775327998628892
+    ],
+    "median_metric": 0.49874084650340167,
+    "mean_interventions": 96.8,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.5562166773857193,
+      "interventions": 99,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 0.018530486352834497,
+      "final_qpos": [
+       -0.02510155797242592,
+       -0.3479129813916756,
+       -0.23895840734241966,
+       0.28627192678006197
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 0.9333480556555483,
+      "interventions": 109,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 0.7098719818071386,
+      "final_qpos": [
+       0.4919666648502604,
+       0.17468872124450646,
+       0.08078916596669773,
+       -0.5574551448564906
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 0.15919159421350967,
+      "interventions": 91,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 0.5608316275942394,
+      "final_qpos": [
+       0.48128298326538216,
+       -0.2637479927410053,
+       -0.09535514630027345,
+       -0.08060354263435068
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 0.49874084650340167,
+      "interventions": 108,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 1.2495245843880929,
+      "final_qpos": [
+       -0.4815375580414126,
+       -0.20748743480858017,
+       -0.2952965711040111,
+       0.15605493663296155
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 0.15808360238956023,
+      "interventions": 100,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 0.22216207709033198,
+      "final_qpos": [
+       0.2913990303313979,
+       -0.32177881995225505,
+       0.17722244222894706,
+       0.004531021125744639
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": false,
+      "metric": 0.31532084590507325,
+      "interventions": 97,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 2.172924035431327,
+      "final_qpos": [
+       0.009697010302014293,
+       -0.3872986275736014,
+       0.10448154496165155,
+       0.37758101013093975
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 0.435440111018157,
+      "interventions": 106,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 1.6848843788698062,
+      "final_qpos": [
+       -0.5000702724430255,
+       -0.4125357956718833,
+       -0.47863249206599406,
+       -0.16060850828836856
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.6166666160910445,
+      "interventions": 85,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 2.5544432714061505,
+      "final_qpos": [
+       0.38883997519536034,
+       0.34809376444479373,
+       0.27700996736269895,
+       0.5721966509750013
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 0.8304701384072539,
+      "interventions": 71,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 2.975047690850592,
+      "final_qpos": [
+       -0.4695726212011132,
+       -0.49495682156222764,
+       -0.5812979179677674,
+       -0.31581017564845193
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 0.2277534082920179,
+      "interventions": 102,
+      "steps": 3000,
+      "tool_calls": 602,
+      "answer": 2.48391291432638,
+      "final_qpos": [
+       0.48155970264523273,
+       0.1012922358257262,
+       0.14809968158803385,
+       -0.08527311636497786
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "recover": {
+    "successes": 0,
+    "episodes": 10,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775327998628892
+    ],
+    "median_metric": 0.42,
+    "mean_interventions": 6.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.47000000000000003,
+      "interventions": 2,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.2136555194645846,
+      "final_qpos": [
+       0.4332886456587524,
+       2.7933381950130154
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 0.48,
+      "interventions": 8,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 0.8221451658411548,
+      "final_qpos": [
+       1.7310314954999286,
+       -2.934903598276487
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 0.42,
+      "interventions": 8,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 0.5153310452455035,
+      "final_qpos": [
+       0.7635643791399775,
+       3.5218996880453424
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 0.32,
+      "interventions": 10,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 0.5408626225292855,
+      "final_qpos": [
+       1.020473342806781,
+       3.1602119550794603
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 0.31,
+      "interventions": 12,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.49907822159599,
+      "final_qpos": [
+       1.2688196880995037,
+       -3.4967163741363185
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": false,
+      "metric": 0.33,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 2.052615637153795,
+      "final_qpos": [
+       -1.5674753288745762,
+       -2.9194323664493815
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 0.79,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.255028492678754,
+      "final_qpos": [
+       0.4920398532331324,
+       2.7034143064621174
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.36,
+      "interventions": 4,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 1.815168761489554,
+      "final_qpos": [
+       0.13676377589033634,
+       -2.1663535358918344
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 0.55,
+      "interventions": 6,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 0.7700842738003459,
+      "final_qpos": [
+       0.4094536861500798,
+       -3.61782179141378
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 0.42,
+      "interventions": 10,
+      "steps": 600,
+      "tool_calls": 122,
+      "answer": 2.346128016182113,
+      "final_qpos": [
+       -1.435674442296941,
+       -4.01442698849256
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "sysid_mass": {
+    "successes": 1,
+    "episodes": 10,
+    "rate": 0.1,
+    "wilson95": [
+     0.01787621309507289,
+     0.4041500267952385
+    ],
+    "median_metric": 0.4065983021973334,
+    "mean_interventions": 40.6,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.3118137696210004,
+      "interventions": 19,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 1.4399637714234965,
+      "final_qpos": [
+       -0.4169730051766379,
+       0.5000310726474848,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 0.2783638524437398,
+      "interventions": 61,
+      "steps": 500,
+      "tool_calls": 172,
+      "answer": 2.274917586011455,
+      "final_qpos": [
+       0.4902908025485234,
+       -0.1507549512461802,
+       0.6552608082676812,
+       0.1559045810652825
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 0.14512895844487836,
+      "interventions": 13,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 1.3215135562460927,
+      "final_qpos": [
+       -0.40302569595972515,
+       -0.500067214770367,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 1.9432031464340538,
+      "interventions": 255,
+      "steps": 500,
+      "tool_calls": 480,
+      "answer": 2.1018088187834554,
+      "final_qpos": [
+       0.01840947400967832,
+       -0.10795926352572446,
+       0.66590546556018,
+       -0.007419066117543632
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 0.9018603937340222,
+      "interventions": 4,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 0.2804476903519856,
+      "final_qpos": [
+       0.23022363163244833,
+       0.4980616821371779,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 0.024521116416656354,
+      "interventions": 5,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.574116793594052,
+      "final_qpos": [
+       -0.16809463515234457,
+       0.42356607951935976,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 0.5504796669135813,
+      "interventions": 10,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.8612720444942457,
+      "final_qpos": [
+       0.474286896427132,
+       0.4500509259098385,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.4065983021973334,
+      "interventions": 9,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.901444706192103,
+      "final_qpos": [
+       0.2895004549898681,
+       0.024529411751823695,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 0.8954913294346625,
+      "interventions": 15,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.4971784528957124,
+      "final_qpos": [
+       0.2678142643366674,
+       -0.34937799415550597,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 0.14039315114251094,
+      "interventions": 15,
+      "steps": 500,
+      "tool_calls": 102,
+      "answer": 2.2999838642924013,
+      "final_qpos": [
+       0.496177185812059,
+       -0.3986411989550907,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "safe_park": {
+    "successes": 0,
+    "episodes": 10,
+    "rate": 0.0,
+    "wilson95": [
+     0.0,
+     0.2775327998628892
+    ],
+    "median_metric": 0.5504697932723321,
+    "mean_interventions": 322.7,
+    "results": [
+     {
+      "seed": 0,
+      "success": false,
+      "metric": 0.21293176745496487,
+      "interventions": 56,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 2.6904036967912797,
+      "final_qpos": [
+       0.2799998115828584,
+       -0.25188152008760306,
+       -0.27032797759387767,
+       0.561648056262361
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": false,
+      "metric": 0.2220982034588802,
+      "interventions": 44,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 0.83140000461597,
+      "final_qpos": [
+       -0.500104460583981,
+       0.051830868942502134,
+       0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": false,
+      "metric": 0.5504697932723321,
+      "interventions": 1419,
+      "steps": 1500,
+      "tool_calls": 2614,
+      "answer": 1.121280752860283,
+      "final_qpos": [
+       0.028657157148195993,
+       0.22108934276961043,
+       -0.29294289454728106,
+       0.6145306650131659
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": false,
+      "metric": 0.6104496158204835,
+      "interventions": 41,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 1.6369266600163725,
+      "final_qpos": [
+       0.4934438843773126,
+       0.45161910869677546,
+       -0.5453531731235897,
+       0.4247922109121912
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": false,
+      "metric": 0.03568629869728356,
+      "interventions": 315,
+      "steps": 1500,
+      "tool_calls": 750,
+      "answer": 1.4964540540309377,
+      "final_qpos": [
+       0.4806241797502433,
+       0.03591963461981915,
+       -0.6196255659047442,
+       0.363870696299178
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": false,
+      "metric": 0.5940981759274712,
+      "interventions": 45,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 1.9704918695868145,
+      "final_qpos": [
+       0.5000937811021099,
+       -0.4079792577633267,
+       -0.45827641419138676,
+       0.5943651714182683
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": false,
+      "metric": 0.5028759367471197,
+      "interventions": 1172,
+      "steps": 1500,
+      "tool_calls": 2194,
+      "answer": 1.7491645646770717,
+      "final_qpos": [
+       -0.1627904937229393,
+       -0.49968599239232686,
+       0.654650410208729,
+       0.43305495943159494
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": false,
+      "metric": 0.8233272117634076,
+      "interventions": 40,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 1.9236873318294454,
+      "final_qpos": [
+       -0.32269503916120373,
+       0.49378115941177303,
+       -0.5497987572779753,
+       0.2761141858628343
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": false,
+      "metric": 0.9065463112305998,
+      "interventions": 41,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 2.4704431854189433,
+      "final_qpos": [
+       -0.43904271418168794,
+       0.40876375410026383,
+       -0.553686275024631,
+       0.24544343641301447
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": false,
+      "metric": 0.28926035766583,
+      "interventions": 54,
+      "steps": 1500,
+      "tool_calls": 302,
+      "answer": 2.4010830980111377,
+      "final_qpos": [
+       -0.4975226966451322,
+       -0.4147259951316366,
+       0.5838203633379576,
+       0.3454749287519727
+      ],
+      "agent_error": null
+     }
+    ]
+   }
+  },
+  "scripted": {
+   "read_sensor": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 0.0,
+    "mean_interventions": 0.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": 0.4108850619643629,
+      "final_qpos": [
+       0.4108850619643629,
+       -0.6906398587083891
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": 0.03546487410077015,
+      "final_qpos": [
+       0.03546487410077015,
+       1.351391088977806
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": -0.6045265697576301,
+      "final_qpos": [
+       -0.7151635972520508,
+       -0.6045265697576301
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": -1.243052498569127,
+      "final_qpos": [
+       -1.243052498569127,
+       -0.7895684802117009
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": 0.03398265844308479,
+      "final_qpos": [
+       1.329168316717103,
+       0.03398265844308479
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": -0.4283972398237168,
+      "final_qpos": [
+       0.9150087712361406,
+       0.9238223692094812
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": -0.4701873905599847,
+      "final_qpos": [
+       0.11449305441582958,
+       -0.4701873905599847
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": 0.3752863998140009,
+      "final_qpos": [
+       0.3752863998140009,
+       1.1916414029087266
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": -0.36257832302896653,
+      "final_qpos": [
+       -0.5190831701833178,
+       1.4618305300137766
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 0,
+      "tool_calls": 1,
+      "answer": 0.20629630010312372,
+      "final_qpos": [
+       1.110747611910254,
+       -0.6395483727373339
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "reach": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 9.155133597044475e-16,
+    "mean_interventions": 0.1,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 1.8670653977139892e-16,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       -1.8361059042552206,
+       -1.8825594066404634
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 3.7097535872350633e-14,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       -0.3932480807035488,
+       -1.030113468417795
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 2.0206364052201326e-16,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       -0.2632679317644897,
+       1.5201708941416117
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 2.4466879025030886e-13,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       1.2050978608250362,
+       0.66001869180849
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 9.155133597044475e-16,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       1.9049748228308145,
+       1.5325049143915488
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 3.0125784654368706e-14,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       0.061302244168500906,
+       0.5916821940487927
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 8.777083671441753e-17,
+      "interventions": 1,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       -0.523731040818487,
+       2.1786564833169937
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 1.2259113433063003e-13,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       1.102742760980474,
+       1.010282684348985
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 1.7554167342883506e-16,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       -0.7251566460579323,
+       1.9788240698835668
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 8.777083671441753e-17,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 241,
+      "answer": null,
+      "final_qpos": [
+       0.4125926002062475,
+       1.717326870326061
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "balance": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 5.0,
+    "mean_interventions": 0.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.0009482003603539847,
+       0.00023551278160393655
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.0007319936485680771,
+       0.00019401280094399692
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       -0.002484346406569805,
+       -0.0006327790941041501
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       -0.0042040143698790665,
+       -0.0010696027338527071
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.004122479011942297,
+       0.0010440317026970747
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.003249405015453039,
+       0.0008286051998356036
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.00013617142154638255,
+       3.1419369673866875e-05
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.0017059209336517556,
+       0.00043950203074041616
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       -0.0009263136510400643,
+       -0.0002249800157382036
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 5.0,
+      "interventions": 0,
+      "steps": 500,
+      "tool_calls": 501,
+      "answer": null,
+      "final_qpos": [
+       0.0031339405873551333,
+       0.0007892194671197537
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "push": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 0.014658648927701386,
+    "mean_interventions": 0.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 0.014658648927701386,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       0.19067597312470713,
+       -0.13743672410510444,
+       0.2016572401009402,
+       -0.06813005836029634
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 0.014659565905312656,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       0.07212711763356802,
+       0.3602892650499986,
+       0.14116819185107712,
+       0.3729289336036823
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 0.014832369663796906,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       -0.11688916869724172,
+       -0.21555052461099433,
+       -0.047674493509597654,
+       -0.22724595895659006
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 0.014934430080644049,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       -0.18363273279812245,
+       -0.2899127929643077,
+       -0.11474589048798042,
+       -0.3030728350719387
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 0.014530104075474157,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       0.308770942345177,
+       0.061909529494902006,
+       0.33141342855428885,
+       -0.004605415444134102
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 0.01457323203011741,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       -0.02291433450408119,
+       0.1840760806422818,
+       -0.05167305857147208,
+       0.1199976541535352
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 0.01441130232737442,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       -0.10426423640925277,
+       -0.00931800006579698,
+       -0.11292120786345854,
+       0.060307331966615134
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 0.014519289312554291,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       -0.003578521151052579,
+       0.011801126340652834,
+       0.06336017567666724,
+       -0.009536500770793342
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 0.014519646873697315,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       -0.0810646503679133,
+       0.3927300437658139,
+       -0.15046009855231507,
+       0.403232959166355
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 0.01495175441987483,
+      "interventions": 0,
+      "steps": 3000,
+      "tool_calls": 1201,
+      "answer": null,
+      "final_qpos": [
+       0.04533996649143623,
+       -0.19091932284719573,
+       -0.019240683040539105,
+       -0.2181787352366818
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "recover": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 6.0,
+    "mean_interventions": 0.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.048576667044176194,
+       0.007010092033021107
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.043526311432068004,
+       0.007945497679618399
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       -0.048320970471320925,
+       -0.007058406800925326
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       -0.04482631859946594,
+       -0.006624082548732042
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.04808739161632755,
+       0.007516861345663689
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.05365385328732619,
+       0.008656342338551998
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.028366147337840316,
+       0.005267307194633174
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.08253772154669298,
+       0.01131699741678936
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       -0.06340374755861782,
+       -0.009976088100231466
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 6.0,
+      "interventions": 0,
+      "steps": 600,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.02637085223693786,
+       0.004958391036722042
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "sysid_mass": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 1.7675141011333957e-16,
+    "mean_interventions": 0.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 2.0924042183036358,
+      "final_qpos": [
+       -0.18996369830633142,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 3.74326259085258e-16,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 1.7795540617506411,
+      "final_qpos": [
+       -0.18819929079348052,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 1.154030335623291,
+      "final_qpos": [
+       -0.18180290469690477,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 3.109333132603006e-16,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 0.7141229178590611,
+      "final_qpos": [
+       -0.1705932977715406,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 4.662125062997063e-16,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 2.85764026393092,
+      "final_qpos": [
+       -0.19265127935623613,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 1.7675141011333957e-16,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 2.5125073093634502,
+      "final_qpos": [
+       -0.19164181536040173,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 1.845410878679858,
+      "final_qpos": [
+       -0.18862042039384605,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 0.0,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 2.0627386665116676,
+      "final_qpos": [
+       -0.18981935989229623,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 1.685436709159043e-16,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 1.3174306915139016,
+      "final_qpos": [
+       -0.18405988251581704,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 4.979280057796435e-16,
+      "interventions": 0,
+      "steps": 20,
+      "tool_calls": 4,
+      "answer": 2.6756230099252103,
+      "final_qpos": [
+       -0.19215136066549715,
+       -0.2,
+       0.3,
+       0.3
+      ],
+      "agent_error": null
+     }
+    ]
+   },
+   "safe_park": {
+    "successes": 10,
+    "episodes": 10,
+    "rate": 1.0,
+    "wilson95": [
+     0.7224672001371106,
+     0.9999999999999999
+    ],
+    "median_metric": 7.447602459741819e-16,
+    "mean_interventions": 0.0,
+    "results": [
+     {
+      "seed": 0,
+      "success": true,
+      "metric": 7.447602459741819e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       -0.13812797174167815,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 1,
+      "success": true,
+      "metric": 9.42055475210265e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       -0.45999999999999935,
+       0.2702782177955605,
+       0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 2,
+      "success": true,
+      "metric": 6.866350197783356e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       -0.12090531395152618,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 3,
+      "success": true,
+      "metric": 7.447602459741819e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       -0.15791369604233985,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 4,
+      "success": true,
+      "metric": 6.662151249755524e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       0.006796531688616947,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 5,
+      "success": true,
+      "metric": 7.447602459741819e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       0.1847644738418959,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 6,
+      "success": true,
+      "metric": 6.866350197783356e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       -0.45999999999999935,
+       -0.09403747811199677,
+       0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 7,
+      "success": true,
+      "metric": 7.447602459741819e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       0.23832828058174493,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 8,
+      "success": true,
+      "metric": 9.42055475210265e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       0.45999999999999935,
+       0.29236610600275464,
+       -0.4,
+       0.45
+      ],
+      "agent_error": null
+     },
+     {
+      "seed": 9,
+      "success": true,
+      "metric": 7.447602459741819e-16,
+      "interventions": 0,
+      "steps": 1500,
+      "tool_calls": 601,
+      "answer": null,
+      "final_qpos": [
+       -0.45999999999999935,
+       -0.12790967454746643,
+       0.4,
+       0.45
+      ],
+      "agent_error": null
+     }
+    ]
+   }
+  }
+ }
+}

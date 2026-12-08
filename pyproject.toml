@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mujoco-agent-bench"
+version = "0.1.0"
+description = "Task suite that measures how well an AI agent controls a MuJoCo simulation through MCP tools, with permission tiers, a logged safety layer and a small reference server."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Rahil Parikh" }]
+requires-python = ">=3.10"
+dependencies = ["mcp>=2.0", "mujoco>=3.1", "numpy>=1.22"]
+keywords = ["mujoco", "mcp", "model context protocol", "agent evaluation", "benchmark", "robotics", "simulation", "safety"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Physics",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+mujoco-agent-bench = "mujoco_agent_bench.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/rkparikh77/mujoco-agent-bench"
+Issues = "https://github.com/rkparikh77/mujoco-agent-bench/issues"
